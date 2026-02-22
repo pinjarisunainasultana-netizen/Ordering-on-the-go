@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Order On The Go</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  margin:0;
+  background:#f5f5f5;
+}
+header{
+  background:#ff5722;
+  color:white;
+  padding:15px;
+  text-align:center;
+}
+.container{
+  padding:15px;
+}
+.card{
+  background:white;
+  padding:15px;
+  margin-bottom:15px;
+  border-radius:10px;
+  box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:10px;
+}
+h3{
+  margin:10px 0;
+}
+button{
+  background:#ff5722;
+  color:white;
+  border:none;
+  padding:10px;
+  width:100%;
+  border-radius:5px;
+  font-size:16px;
+  cursor:pointer;
+}
+button:hover{
+  background:#e64a19;
+}
+.cart{
+  background:#fff3e0;
+}
+.total{
+  font-weight:bold;
+  font-size:18px;
+}
+footer{
+  text-align:center;
+  padding:10px;
+  background:#ddd;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🍔 Order On The Go</h1>
+  <p>Fast & Easy Ordering</p>
+</header>
+
+<div class="container">
+
+  <!-- BURGER -->
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349" alt="Burger">
+    <h3>Burger - ₹120</h3>
+    <button onclick="addToCart('Burger',120)">Add to Cart</button>
+  </div>
+
+  <!-- PIZZA -->
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1548365328-8b849e6c7d1e" alt="Pizza">
+    <h3>Pizza - ₹250</h3>
+    <button onclick="addToCart('Pizza',250)">Add to Cart</button>
+  </div>
+
+  <!-- SANDWICH -->
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1604909052743-94e838986d24" alt="Sandwich">
+    <h3>Sandwich - ₹80</h3>
+    <button onclick="addToCart('Sandwich',80)">Add to Cart</button>
+  </div>
+
+  <!-- CART -->
+  <div class="card cart">
+    <h2>🛒 Cart</h2>
+    <div id="cartItems"></div>
+    <p class="total" id="total"></p>
+    <button onclick="placeOrder()">Place Order (WhatsApp)</button>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Order On The Go
+</footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(item, price){
+  cart.push({item, price});
+  localStorage.setItem("cart", JSON.stringify(cart));
+  displayCart();
+}
+
+function displayCart(){
+  let cartDiv = document.getElementById("cartItems");
+  let totalDiv = document.getElementById("total");
+  cartDiv.innerHTML = "";
+  let total = 0;
+
+  cart.forEach((c, index) => {
+    cartDiv.innerHTML += `<p>${index+1}. ${c.item} - ₹${c.price}</p>`;
+    total += c.price;
+  });
+
+  totalDiv.innerText = "Total: ₹" + total;
+}
+
+function placeOrder(){
+  if(cart.length === 0){
+    alert("Cart is empty");
+    return;
+  }
+
+  let message = "New Order:%0A";
+  let total = 0;
+
+  cart.forEach(c=>{
+    message += c.item + " - ₹" + c.price + "%0A";
+    total += c.price;
+  });
+
+  message += "Total Amount: ₹" + total;
+
+  let phoneNumber = "91XXXXXXXXXX"; // put your WhatsApp number
+  window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
+
+  localStorage.removeItem("cart");
+  cart = [];
+  displayCart();
+}
+
+displayCart();
+</script>
+
+</body>
+</html>
